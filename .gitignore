@@ -15,3 +15,22 @@ node_modules/
 
 publish/
 *.zip
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local database and runtime files
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+wwwroot/uploads/
+*.pubxml.user

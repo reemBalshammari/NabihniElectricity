@@ -92,7 +92,8 @@ model.NewReport.UserId = currentUser!.Id;
         return RedirectToAction(nameof(Index));
     }
 
-    model.Reports = await _context.Reports.ToListAsync();
+    var user = await _userManager.GetUserAsync(User);
+    model.Reports = await _context.Reports.Where(r => User.IsInRole("Admin") || r.UserId == user!.Id).ToListAsync();
 
     return View("Index", model);
 }
@@ -127,7 +128,8 @@ public async Task<IActionResult> Edit(int id, Report report)
     if (oldReport == null)
         return NotFound();
 
-    if (!User.IsInRole("Admin") && oldReport.UserId != report.UserId)
+    var currentUser = await _userManager.GetUserAsync(User);
+    if (!User.IsInRole("Admin") && oldReport.UserId != currentUser?.Id)
         return Forbid();
 
     // تحديث البيانات

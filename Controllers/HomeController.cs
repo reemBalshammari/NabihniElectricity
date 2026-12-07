@@ -71,6 +71,7 @@ public class HomeController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Profile(ApplicationUser model)
     {
         var user = await _userManager.GetUserAsync(User);

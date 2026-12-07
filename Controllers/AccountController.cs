@@ -85,15 +85,11 @@ namespace NabihniElectricity.Controllers
 
             var result = await _userManager.CreateAsync(user, model.Password);
 if (result.Succeeded)
-{
-    // أي مستخدم جديد يصبح User
-    await _userManager.AddToRoleAsync(user, "User");
-
-    }
-
-    await _signInManager.SignInAsync(user, false);
-    return RedirectToAction("Index", "Home");
-}
+            {
+                await _userManager.AddToRoleAsync(user, "User");
+                await _signInManager.SignInAsync(user, false);
+                return RedirectToAction("Index", "Home");
+            }
 
             foreach (var error in result.Errors)
             {

@@ -62,7 +62,6 @@ builder.Services.AddHttpClient();
 
 var app = builder.Build();
 
- /*
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
@@ -80,7 +79,6 @@ using (var scope = app.Services.CreateScope())
 
    
 }
-*/
 
 var localizationOptions =
     app.Services.GetRequiredService<
